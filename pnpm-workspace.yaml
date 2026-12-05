@@ -1,0 +1,3 @@
+# pnpm 11 needs every build script allowed or denied. esbuild ships prebuilt binaries.
+allowBuilds:
+  esbuild: false
