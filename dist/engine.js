@@ -103,7 +103,7 @@ function audioOptions(p) {
         return { discard: true };
     if (p.audio.action === "copy")
         return {};
-    return { codec: p.audio.codec, quality: new Quality({ bitrate: p.audio.bitrate }) };
+    return { codec: p.audio.codec, quality: new Quality({ bitrate: p.audio.bitrate }), forceTranscode: true };
 }
 async function runOnce(file, info, p, onProgress, signal) {
     const input = openInput(file);

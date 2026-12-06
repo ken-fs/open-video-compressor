@@ -162,7 +162,10 @@ function planAudio(
       ? "opus" // MP4 can carry Opus; Firefox has no AAC encoder.
       : null;
 
-  if (copyable && !wantSmall) return { action: "copy", bitrate: srcBps };
+  // Prefer AAC over copying Opus into MP4 when the browser can encode AAC:
+  // QuickTime and older Apple devices often mute Opus-in-MP4. Firefox falls back to copy below.
+  const wantAacOverOpus = format === "mp4" && src === "opus" && caps.encode.aac;
+  if (copyable && !wantSmall && !wantAacOverOpus) return { action: "copy", bitrate: srcBps };
   if (encoder) return { action: "encode", codec: encoder, bitrate: opts.mode === "target" ? 96_000 : 128_000 };
   if (copyable) {
     notes.push("audio-copied-no-encoder");

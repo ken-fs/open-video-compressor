@@ -1,6 +1,6 @@
 {
   "name": "@openvideocompressor/core",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Compress videos in the browser with WebCodecs. Nothing gets uploaded. Powers openvideocompressor.com.",
   "type": "module",
   "license": "MIT",

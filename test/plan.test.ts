@@ -80,6 +80,24 @@ describe("audio", () => {
   it("re-encodes AAC to Opus for WebM", () => {
     expect(plan(clip(), { mode: "auto", format: "webm" }, ALL).audio).toMatchObject({ action: "encode", codec: "opus" });
   });
+
+  it("re-encodes Opus to AAC for MP4 when AAC encoder is available", () => {
+    const webm = clip({
+      container: "WebM",
+      video: { codec: "vp9", width: 1280, height: 720, fps: 30, bitrate: 1_500_000, canDecode: true },
+      audio: { codec: "opus", channels: 2, sampleRate: 48000, bitrate: 128_000, canDecode: true },
+    });
+    expect(plan(webm, { mode: "convert", format: "mp4" }, ALL).audio).toMatchObject({ action: "encode", codec: "aac" });
+  });
+
+  it("copies Opus into MP4 on Firefox when AAC encoder is missing", () => {
+    const webm = clip({
+      container: "WebM",
+      video: { codec: "vp9", width: 1280, height: 720, fps: 30, bitrate: 1_500_000, canDecode: true },
+      audio: { codec: "opus", channels: 2, sampleRate: 48000, bitrate: 128_000, canDecode: true },
+    });
+    expect(plan(webm, { mode: "convert", format: "mp4" }, FIREFOX).audio.action).toBe("copy");
+  });
 });
 
 describe("other modes", () => {

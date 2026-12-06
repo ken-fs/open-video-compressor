@@ -169,7 +169,7 @@ function videoOptions(info: MediaInfo, p: EncodePlan): ConversionVideoOptions {
 function audioOptions(p: EncodePlan): ConversionAudioOptions {
   if (p.audio.action === "drop") return { discard: true };
   if (p.audio.action === "copy") return {};
-  return { codec: p.audio.codec, quality: new Quality({ bitrate: p.audio.bitrate }) };
+  return { codec: p.audio.codec, quality: new Quality({ bitrate: p.audio.bitrate }), forceTranscode: true };
 }
 
 async function runOnce(
